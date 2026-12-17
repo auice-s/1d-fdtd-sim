@@ -1,4 +1,4 @@
-import numpy as np
+import pandas as pd
 import math
 
 def tick_update_e(grid : pd.DataFrame, d_time : float, d_space : float, permeability : float):
