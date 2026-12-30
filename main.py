@@ -1,5 +1,8 @@
-import tick_update.py as update
+import tick_update as update
 import matplotlib.pyplot as plt
+import math
+import pandas as pd
+
 
 ## 
 nodes = 50 # rand
@@ -37,3 +40,4 @@ for j in range(20):
     grid=update.tick_update_e(grid,dif_time,dif_space,permeability)
     grid=update.tick_update_h(grid,dif_time,dif_space,permittivity)
   axs[j].plot(grid.loc["e_y"])
+plt.show()
