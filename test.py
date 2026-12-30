@@ -28,18 +28,17 @@ grid=pd.DataFrame(data={
     "e_y": [0.]*nodes,
     "h_z": [0.]*nodes,
 }).transpose()
-
-
-# test test test
 t=0
+
+# open domain
 fig,axs=plt.subplots(25,3)
 plt.setp(axs, ylim=(-0.7,0.7))
 for j in range(25):
   for i in range(4):
     grid.loc["e_y",50]+=math.exp(-(t-30)**2/100)
     t+=1
-    grid=update.closed_domain.tick_update_e(grid,dif_time,dif_space,permittivity)
-    grid=update.closed_domain.tick_update_h(grid,dif_time,dif_space,permeability)
+    grid=update.tick_update_e(grid,dif_time,dif_space,permittivity)
+    grid=update.tick_update_h(grid,dif_time,dif_space,permeability)
   axs[j,0].plot(grid.loc["e_y"])
 
 for j in range(25):
@@ -47,8 +46,8 @@ for j in range(25):
     grid.loc["e_y",50]+=math.exp(-(t-30)**2/100)
     t+=1
 
-    grid=update.closed_domain.tick_update_e(grid,dif_time,dif_space,permittivity)
-    grid=update.closed_domain.tick_update_h(grid,dif_time,dif_space,permeability)
+    grid=update.tick_update_e(grid,dif_time,dif_space,permittivity)
+    grid=update.tick_update_h(grid,dif_time,dif_space,permeability)
   axs[j,1].plot(grid.loc["e_y"])
 
 for j in range(25):
@@ -56,46 +55,45 @@ for j in range(25):
     grid.loc["e_y",50]+=math.exp(-(t-30)**2/100)
     t+=1
 
-    grid=update.closed_domain.tick_update_e(grid,dif_time,dif_space,permittivity)
-    grid=update.closed_domain.tick_update_h(grid,dif_time,dif_space,permeability)
+    grid=update.tick_update_e(grid,dif_time,dif_space,permittivity)
+    grid=update.tick_update_h(grid,dif_time,dif_space,permeability)
   axs[j,2].plot(grid.loc["e_y"])
 
-
-
-
+# closed domain
 t=0
 grid=pd.DataFrame(data={
     "e_y": [0.]*nodes,
     "h_z": [0.]*nodes,
 }).transpose()
 
-ofig,oaxs=plt.subplots(25,3)
-plt.setp(oaxs, ylim=(-0.7,0.7))
+
+fig,axs=plt.subplots(25,3)
+plt.setp(axs, ylim=(-0.7,0.7))
 for j in range(25):
   for i in range(4):
     grid.loc["e_y",50]+=math.exp(-(t-30)**2/100)
     t+=1
-
-    grid=update.open_domain.tick_update_e(grid,dif_time,dif_space,permittivity)
-    grid=update.open_domain.tick_update_h(grid,dif_time,dif_space,permeability)
-  oaxs[j,0].plot(grid.loc["e_y"])
-
-
-for j in range(25):
-  for i in range(4):
-    grid.loc["e_y",50]+=math.exp(-(t-30)**2/100)
-    t+=1
-
-    grid=update.open_domain.tick_update_e(grid,dif_time,dif_space,permittivity)
-    grid=update.open_domain.tick_update_h(grid,dif_time,dif_space,permeability)
-  oaxs[j,1].plot(grid.loc["e_y"])
+    grid=update.tick_update_e(grid,dif_time,dif_space,permittivity,domain="closed")
+    grid=update.tick_update_h(grid,dif_time,dif_space,permeability,domain="closed")
+  axs[j,0].plot(grid.loc["e_y"])
 
 for j in range(25):
   for i in range(4):
     grid.loc["e_y",50]+=math.exp(-(t-30)**2/100)
     t+=1
 
-    grid=update.open_domain.tick_update_e(grid,dif_time,dif_space,permittivity)
-    grid=update.open_domain.tick_update_h(grid,dif_time,dif_space,permeability)
-  oaxs[j,2].plot(grid.loc["e_y"])
+    grid=update.tick_update_e(grid,dif_time,dif_space,permittivity,domain="closed")
+    grid=update.tick_update_h(grid,dif_time,dif_space,permeability,domain="closed")
+  axs[j,1].plot(grid.loc["e_y"])
+
+for j in range(25):
+  for i in range(4):
+    grid.loc["e_y",50]+=math.exp(-(t-30)**2/100)
+    t+=1
+
+    grid=update.tick_update_e(grid,dif_time,dif_space,permittivity,domain="closed")
+    grid=update.tick_update_h(grid,dif_time,dif_space,permeability,domain="closed")
+  axs[j,2].plot(grid.loc["e_y"])
+
+    
 plt.show()
