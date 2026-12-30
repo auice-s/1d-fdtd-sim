@@ -1,3 +1,6 @@
+"""
+This file includes code that uptdates the grid by one tick, including the possibility of applying an additive source, that asumes that the boundry node's field always equals zero. That can be compared to a situation in which material around the observed area is a perfect electric conductor. 
+"""
 import pandas as pd
 import math
 
